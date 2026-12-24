@@ -1,11 +1,19 @@
+"""Exact minimum set cover solver.
+
+Maximal-subset reduction, elements renumbered by rarity, dual-ascent
+(fractional packing) and greedy packing lower bounds, greedy incumbents,
+then memoised branch-and-bound on the rarest uncovered element with the
+dual bound re-optimised on each subproblem. Reads the batch from
+/input/<id>.in and writes answers to /output/<id>.out.
+"""
 import os,sys,math,glob
 sys.setrecursionlimit(10000)
 PACK=True
 GREEDY=6
 SORTCAND=True
-REASCENT=99
-PASSES=10
-SKIPGAP=2.0
+REASCENT=99  # re-optimise the dual bound at every search node
+PASSES=10    # coordinate-ascent passes per re-optimisation
+SKIPGAP=2.0  # only when the inherited bound is within this of k
 
 def solve_one(U,masks_in):
     full=(1<<U)-1
