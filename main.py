@@ -308,21 +308,23 @@ def solve_data(data):
         return ""
     pos = 1
     out = []
+    out_append = out.append
     bit = _BIT
     for _ in range(data[0]):
         U = data[pos]
         M = data[pos + 1]
         pos += 2
         masks = []
+        masks_append = masks.append
         for _ in range(M):
             kk = data[pos]
             pos += 1
             m = 0
-            for j in range(kk):
+            for _ in range(kk):
                 m |= bit[data[pos]]
                 pos += 1
-            masks.append(m)
-        out.append(str(solve_one(U, masks)))
+            masks_append(m)
+        out_append(str(solve_one(U, masks)))
     return "\n".join(out) + ("\n" if out else "")
 
 
